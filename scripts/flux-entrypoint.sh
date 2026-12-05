@@ -184,7 +184,7 @@ install_mods() {
     fi
     count=$((count + 1))
     flux_truthy "${FLUX_CROSSPLAY}" && continue
-    cp -r "${dir}" "${s}/Mods/${name}" && printf '%s\n' "${name}" >>"${manifest}"
+    cp -R "${dir}" "${s}/Mods/${name}" && printf '%s\n' "${name}" >>"${manifest}"
   done
   if [ "${count}" -gt 0 ] && flux_truthy "${FLUX_CROSSPLAY}"; then
     flux_log "WARN ${count} mod(s) on the mods volume NOT loaded: consoles cannot join a server with mods (FLUX_CROSSPLAY)"
